@@ -1,0 +1,34 @@
+name = "hdl-optimization-hub"
+main = "src/worker.js"
+compatibility_date = "2026-08-18"
+
+# ── Workers AI (required for /api/rag) ──────────────────────
+[ai]
+binding = "AI"
+
+# ── D1 database (optional — only /feed.json and /feed-all.json need it) ──
+# Fill these in from the same D1 database bound to your Pages _worker.js.
+# Find them: dashboard -> Workers & Pages -> D1 -> click your database ->
+# the database name and ID are shown at the top of that page.
+[[d1_databases]]
+binding = "DB"
+database_name = "REPLACE-WITH-YOUR-D1-DATABASE-NAME"
+database_id = "REPLACE-WITH-YOUR-D1-DATABASE-ID"
+
+# ── KV namespace (used for caching, rate limiting, bot stats) ──
+# Can be the same KV namespace your Pages site already uses, or a new one.
+# Find the ID: dashboard -> Workers & Pages -> KV -> click the namespace ->
+# the Namespace ID is shown at the top of that page.
+[[kv_namespaces]]
+binding = "ARTICLES"
+id = "REPLACE-WITH-YOUR-KV-NAMESPACE-ID"
+
+# ── Optional plain-text vars (uncomment and fill in if you want them) ──
+# [vars]
+# YT_MANIFEST_URL = "https://raw.githubusercontent.com/YOUR-USERNAME/yt-agent/main/videos-manifest.json"
+
+# CATALOG_API_KEY is a SECRET, not a var — it must never go in this file
+# or in the repo at all. Set it once after first deploy via:
+# dashboard -> Workers & Pages -> hdl-optimization-hub -> Settings ->
+# Variables -> Add variable -> tick "Encrypt". Leaving it unset is fine;
+# /api/v1/catalog just falls back to a 60-req/hour-per-IP open limit.
