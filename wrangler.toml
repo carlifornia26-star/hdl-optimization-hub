@@ -7,21 +7,15 @@ compatibility_date = "2026-08-18"
 binding = "AI"
 
 # ── D1 database (optional — only /feed.json and /feed-all.json need it) ──
-# Fill these in from the same D1 database bound to your Pages _worker.js.
-# Find them: dashboard -> Workers & Pages -> D1 -> click your database ->
-# the database name and ID are shown at the top of that page.
 [[d1_databases]]
 binding = "DB"
-database_name = "REPLACE-WITH-YOUR-D1-DATABASE-NAME"
-database_id = "REPLACE-WITH-YOUR-D1-DATABASE-ID"
+database_name = "hdl_content"
+database_id = "34e8add4-e3c2-4f04-96e9-3fbfd30ada58"
 
 # ── KV namespace (used for caching, rate limiting, bot stats) ──
-# Can be the same KV namespace your Pages site already uses, or a new one.
-# Find the ID: dashboard -> Workers & Pages -> KV -> click the namespace ->
-# the Namespace ID is shown at the top of that page.
 [[kv_namespaces]]
 binding = "ARTICLES"
-id = "REPLACE-WITH-YOUR-KV-NAMESPACE-ID"
+id = "7c4ca0295b7740e2969f15398be4a09f"
 
 # ── Optional plain-text vars (uncomment and fill in if you want them) ──
 # [vars]
